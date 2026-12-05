@@ -14,12 +14,16 @@ FILE="cni-plugins-$OS-$ARCH-${LATEST_VERSION}.tgz"
 DOWNLOAD_URL="https://github.com/containernetworking/plugins/releases/download/${LATEST_VERSION}/${FILE}"
 
 # Download archive
-wget $DOWNLOAD_URL
+wget "$DOWNLOAD_URL"
+
+# Download and verify checksum
+wget "${DOWNLOAD_URL}.sha256"
+sha256sum -c "${FILE}.sha256"
 
 # Create Dest Dir
 sudo mkdir -p /opt/cni/bin
 
 # Extract archive
-sudo tar Cxzvf /opt/cni/bin $FILE
+sudo tar Cxzvf /opt/cni/bin "$FILE"
 
 echo "cni plugins have been successfully downloaded, verified, and extracted to /opt/cni/bin"
